@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Overclok Autofill Test Page</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    h1 { color: #333; }
+    .section {
+      background: white;
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 2px solid #ddd;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+    button {
+      background: #4CAF50;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    button:hover { background: #45a049; }
+    .dynamic-container {
+      min-height: 100px;
+      border: 2px dashed #ddd;
+      padding: 10px;
+      margin-top: 10px;
+    }
+    code {
+      background: #f0f0f0;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-family: 'Courier New', monospace;
+    }
+  </style>
+</head>
+<body>
+  <h1>🚀 Overclok Autofill Test Page</h1>
+  
+  <div class="section">
+    <h2>Setup Instructions</h2>
+    <ol>
+      <li>Click the Overclok extension icon in your browser</li>
+      <li>Add some keys (e.g., <code>email</code>, <code>name</code>, <code>phone</code>, <code>address</code>)</li>
+      <li>Type the patterns below in the input fields</li>
+      <li>Watch them automatically fill!</li>
+    </ol>
+  </div>
+
+  <div class="section">
+    <h2>Test Pattern: [key]</h2>
+    <p>Try typing: <code>hello [email] world</code> - <strong>Only [email] gets replaced!</strong></p>
+    <input type="text" placeholder="Type: hello [email] world" />
+    <input type="text" placeholder="Type: My name is [name]" />
+    <p style="color: #666; font-size: 12px;">💡 The rest of your text stays intact!</p>
+  </div>
+
+  <div class="section">
+    <h2>Test Pattern: #key#</h2>
+    <p>Try typing: <code>Call me at #phone# tomorrow</code> - <strong>Real-time partial replacement!</strong></p>
+    <input type="text" placeholder="Type: Call me at #phone# tomorrow" />
+    <input type="text" placeholder="Type: Address: #address#" />
+    <p style="color: #666; font-size: 12px;">💡 Only the pattern gets replaced!</p>
+  </div>
+
+  <div class="section">
+    <h2>Test Multiple Patterns in One Input</h2>
+    <p>Mix multiple patterns: <code>Hi [name], email me at [email] or call #phone#</code></p>
+    <textarea placeholder="Type: Hi [name], email me at [email] or call #phone#" rows="4"></textarea>
+    <p style="color: #666; font-size: 12px;">💡 All patterns replaced simultaneously!</p>
+  </div>
+
+  <div class="section">
+    <h2>Test Dynamic Inputs (Real-time Detection)</h2>
+    <p>This tests if the extension detects inputs added <strong>after</strong> page load (like SPAs)</p>
+    <button onclick="addDynamicInput()">➕ Add New Input Field</button>
+    <div class="dynamic-container" id="dynamicContainer">
+      <p style="color: #888;">Dynamic inputs will appear here...</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Test Form Submission</h2>
+    <form onsubmit="handleSubmit(event)">
+      <input type="text" name="username" placeholder="Type [name] here" />
+      <input type="email" name="email" placeholder="Type [email] here" />
+      <input type="tel" name="phone" placeholder="Type #phone# here" />
+      <button type="submit">Submit (will show alert)</button>
+    </form>
+  </div>
+
+  <script>
+    let inputCount = 0;
+
+    function addDynamicInput() {
+      inputCount++;
+      const container = document.getElementById('dynamicContainer');
+      
+      const wrapper = document.createElement('div');
+      wrapper.style.marginBottom = '10px';
+      
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.placeholder = `Dynamic Input #${inputCount} - Type [email] or #phone#`;
+      
+      wrapper.appendChild(input);
+      container.appendChild(wrapper);
+      
+      console.log('Added dynamic input #' + inputCount);
+    }
+
+    function handleSubmit(event) {
+      event.preventDefault();
+      const formData = new FormData(event.target);
+      const data = Object.fromEntries(formData);
+      alert('Form Data:\n' + JSON.stringify(data, null, 2));
+    }
+
+    // Auto-add one dynamic input after 2 seconds to test observer
+    setTimeout(() => {
+      console.log('Auto-adding dynamic input...');
+      addDynamicInput();
+    }, 2000);
+  </script>
+</body>
+</html>

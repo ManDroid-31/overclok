@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Real-Time Update Test - Overclok</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 900px;
+      margin: 50px auto;
+      padding: 20px;
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+      color: white;
+    }
+    h1 { 
+      color: white; 
+      text-align: center;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+    .card {
+      background: white;
+      color: #333;
+      padding: 25px;
+      margin: 20px 0;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+    .test-section {
+      margin: 20px 0;
+      padding: 20px;
+      background: #f8f9fa;
+      border-left: 5px solid #1e3c72;
+      border-radius: 5px;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 15px;
+      margin: 10px 0;
+      border: 3px solid #ddd;
+      border-radius: 8px;
+      font-size: 16px;
+      font-family: 'Courier New', monospace;
+      transition: all 0.3s;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #1e3c72;
+      box-shadow: 0 0 0 3px rgba(30, 60, 114, 0.1);
+    }
+    .input-with-pattern {
+      background: #fff9c4;
+      border-color: #ff9800;
+    }
+    .input-replaced {
+      background: #c8e6c9;
+      border-color: #4caf50;
+      animation: pulse 0.5s;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+    }
+    .instruction {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 20px;
+      border-radius: 10px;
+      margin: 20px 0;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    .instruction ol {
+      margin: 10px 0;
+      padding-left: 25px;
+      line-height: 1.8;
+    }
+    .instruction li {
+      margin: 10px 0;
+    }
+    code {
+      background: rgba(0,0,0,0.2);
+      color: #ffd93d;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      font-weight: bold;
+    }
+    .step {
+      background: white;
+      color: #333;
+      padding: 15px;
+      margin: 15px 0;
+      border-radius: 8px;
+      border-left: 5px solid #4caf50;
+    }
+    .step h3 {
+      margin-top: 0;
+      color: #1e3c72;
+    }
+    .warning {
+      background: #fff3cd;
+      color: #856404;
+      padding: 15px;
+      border-radius: 8px;
+      border-left: 5px solid #ffc107;
+      margin: 15px 0;
+    }
+    .success {
+      background: #d4edda;
+      color: #155724;
+      padding: 15px;
+      border-radius: 8px;
+      border-left: 5px solid #28a745;
+      margin: 15px 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>⚡ Real-Time Update Test</h1>
+  
+  <div class="card">
+    <div class="instruction">
+      <h2 style="margin-top: 0;">🎯 Test: Add Key AFTER Typing Pattern</h2>
+      <p style="font-size: 18px; margin: 15px 0;">
+        This tests if the extension updates <strong>IMMEDIATELY</strong> when you add a new key, 
+        even if you've already typed the pattern.
+      </p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="step">
+      <h3>Step 1: Type Patterns First (Before Adding Keys)</h3>
+      <p>Type these patterns in the inputs below. Nothing will happen yet because the keys don't exist.</p>
+    </div>
+    
+    <div class="test-section">
+      <p><strong>Input 1:</strong> Type <code>My name is [name]</code></p>
+      <input type="text" id="test1" placeholder="Type: My name is [name]" />
+      
+      <p><strong>Input 2:</strong> Type <code>Email me at [email]</code></p>
+      <input type="text" id="test2" placeholder="Type: Email me at [email]" />
+      
+      <p><strong>Input 3:</strong> Type <code>Call #phone# or visit [website]</code></p>
+      <input type="text" id="test3" placeholder="Type: Call #phone# or visit [website]" />
+      
+      <p><strong>Input 4:</strong> Type <code>Testing [test123] pattern</code></p>
+      <input type="text" id="test4" placeholder="Type: Testing [test123] pattern" />
+    </div>
+    
+    <div class="warning">
+      ⚠️ <strong>Notice:</strong> Nothing happened yet! The patterns stay as-is because the keys don't exist.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="step">
+      <h3>Step 2: Add Keys in Extension Popup</h3>
+      <p>Now open the extension popup and add these keys ONE BY ONE:</p>
+      <ol>
+        <li>Click the Overclok extension icon</li>
+        <li>Add: <code>name</code> = <code>Manas</code> → Click Save</li>
+        <li>Add: <code>email</code> = <code>manas@example.com</code> → Click Save</li>
+        <li>Add: <code>phone</code> = <code>+1-234-567-8900</code> → Click Save</li>
+        <li>Add: <code>website</code> = <code>https://example.com</code> → Click Save</li>
+        <li>Add: <code>test123</code> = <code>SUCCESS!</code> → Click Save</li>
+      </ol>
+    </div>
+    
+    <div class="success">
+      ✅ <strong>Expected Behavior:</strong> As soon as you click "Save" for each key, 
+      the corresponding input above should UPDATE IMMEDIATELY with the new value!
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="step">
+      <h3>Step 3: Verify Real-Time Updates</h3>
+      <p>After adding all keys, your inputs should now show:</p>
+    </div>
+    
+    <div class="test-section">
+      <p>✅ Input 1: <code>My name is Manas</code></p>
+      <p>✅ Input 2: <code>Email me at manas@example.com</code></p>
+      <p>✅ Input 3: <code>Call +1-234-567-8900 or visit https://example.com</code></p>
+      <p>✅ Input 4: <code>Testing SUCCESS! pattern</code></p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="instruction">
+      <h2 style="margin-top: 0;">🔬 Advanced Test: Update Existing Key</h2>
+      <p>Test if changing a key value updates existing inputs:</p>
+      <ol>
+        <li>Type in input below: <code>Hello [dynamic]</code></li>
+        <li>Open popup, add: <code>dynamic</code> = <code>World</code></li>
+        <li>Watch it change to: <code>Hello World</code></li>
+        <li>Open popup again, change: <code>dynamic</code> = <code>Universe</code></li>
+        <li>Watch it update to: <code>Hello Universe</code> immediately!</li>
+      </ol>
+    </div>
+    
+    <div class="test-section">
+      <input type="text" id="dynamic-test" placeholder="Type: Hello [dynamic]" style="font-size: 18px; padding: 20px;" />
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="instruction">
+      <h2 style="margin-top: 0;">🎮 Multi-Tab Test</h2>
+      <p>Test if all tabs update simultaneously:</p>
+      <ol>
+        <li>Open this page in <strong>3 different tabs</strong></li>
+        <li>In each tab, type: <code>Multi-tab [multitest]</code></li>
+        <li>Open popup, add: <code>multitest</code> = <code>WORKS!</code></li>
+        <li>Check ALL tabs - they should ALL update at the same time!</li>
+      </ol>
+    </div>
+    
+    <div class="test-section">
+      <input type="text" placeholder="Type: Multi-tab [multitest]" style="font-size: 18px; padding: 20px;" />
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="step">
+      <h3>📊 Success Criteria</h3>
+      <ul style="list-style: none; padding: 0;">
+        <li>✅ Inputs update <strong>immediately</strong> after clicking Save (< 100ms)</li>
+        <li>✅ No page refresh required</li>
+        <li>✅ Works for patterns typed BEFORE key exists</li>
+        <li>✅ Works for multiple patterns in one input</li>
+        <li>✅ All tabs update simultaneously</li>
+        <li>✅ Console shows "✅ Processed X inputs with new keys"</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="background: #1e3c72; color: white;">
+    <h2 style="color: white;">🐛 Debugging</h2>
+    <p>Open Developer Console (F12) to see detailed logs:</p>
+    <ul>
+      <li>When you click Save in popup: <code>"Broadcasting to X tabs..."</code></li>
+      <li>In this page: <code>"🔄 Received keysUpdated message"</code></li>
+      <li>In this page: <code>"🔍 Re-processing all inputs..."</code></li>
+      <li>In this page: <code>"✅ Processed X inputs with new keys"</code></li>
+    </ul>
+    <p style="margin-top: 20px;">
+      <strong>If you see these logs and inputs update instantly, the feature is working perfectly! 🎉</strong>
+    </p>
+  </div>
+
+  <script>
+    // Visual feedback for inputs with patterns
+    document.querySelectorAll('input, textarea').forEach(input => {
+      input.addEventListener('input', (e) => {
+        const value = e.target.value;
+        if (value.includes('[') || value.includes('#') || value.includes('.')) {
+          e.target.classList.add('input-with-pattern');
+          e.target.classList.remove('input-replaced');
+        } else {
+          e.target.classList.remove('input-with-pattern');
+        }
+      });
+      
+      // Listen for value changes from extension
+      const observer = new MutationObserver(() => {
+        if (!input.classList.contains('input-with-pattern')) {
+          input.classList.add('input-replaced');
+          setTimeout(() => {
+            input.classList.remove('input-replaced');
+          }, 2000);
+        }
+      });
+      
+      observer.observe(input, { 
+        attributes: true, 
+        attributeFilter: ['value'] 
+      });
+    });
+
+    // Log to console when page loads
+    console.log('%c⚡ Real-Time Update Test Page Loaded', 'background: #1e3c72; color: white; padding: 10px; font-size: 16px; font-weight: bold;');
+    console.log('%cThis page is ready to test real-time key updates!', 'color: #4caf50; font-size: 14px;');
+    console.log('%c1. Type patterns in inputs', 'color: #666;');
+    console.log('%c2. Add keys in popup', 'color: #666;');
+    console.log('%c3. Watch inputs update immediately!', 'color: #666;');
+  </script>
+</body>
+</html>

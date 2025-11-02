@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "target": "ES6",
+    "module": "ESNext",
+    "lib": ["ES2020", "DOM"],
+    "checkJs": true,
+    "allowSyntheticDefaultImports": true
+  },
+  "typeAcquisition": {
+    "include": ["chrome"]
+  },
+  "exclude": ["node_modules"]
+}

@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+web-ext-artifacts/
+*.zip
+*.crx
+*.pem
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor (optional - remove if you want to share VS Code settings)
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Test files (optional - uncomment if you don't want to upload test files)
+# test.html
+# test-*.html
+# demo-*.html
+
+# Logs
+*.log
+npm-debug.log*
+
+# Lock files (optional - some prefer to include package-lock.json)
+package-lock.json
+
+# Environment
+.env
+.env.local

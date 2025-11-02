@@ -1,0 +1,18 @@
+{
+  "name": "autofillx-extension",
+  "version": "1.0.0",
+  "main": "background.js",
+  "scripts": {
+    "dev": "web-ext run --source-dir=. --target=chromium --start-url=about:debugging",
+    "lint": "web-ext lint --source-dir=.",
+    "build": "web-ext build --source-dir=. --overwrite-dest"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "@types/chrome": "^0.1.27",
+    "web-ext": "^9.1.0"
+  }
+}

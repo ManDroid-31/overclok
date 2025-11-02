@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Partial Replacement Demo - Overclok</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 900px;
+      margin: 50px auto;
+      padding: 20px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+    h1 { color: white; text-align: center; }
+    .card {
+      background: white;
+      color: #333;
+      padding: 25px;
+      margin: 20px 0;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+    .demo-section {
+      margin: 20px 0;
+      padding: 15px;
+      background: #f8f9fa;
+      border-left: 4px solid #667eea;
+      border-radius: 5px;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 2px solid #ddd;
+      border-radius: 6px;
+      font-size: 15px;
+      font-family: 'Courier New', monospace;
+      transition: border-color 0.3s;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+    .example {
+      background: #e8f4f8;
+      padding: 10px;
+      border-radius: 5px;
+      margin: 10px 0;
+      font-family: 'Courier New', monospace;
+    }
+    .arrow {
+      color: #667eea;
+      font-size: 20px;
+      margin: 10px 0;
+    }
+    code {
+      background: #2d3748;
+      color: #68d391;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+    }
+    .highlight {
+      background: #ffd93d;
+      padding: 2px 5px;
+      border-radius: 3px;
+      font-weight: bold;
+    }
+    .instruction {
+      background: #667eea;
+      color: white;
+      padding: 15px;
+      border-radius: 8px;
+      margin: 20px 0;
+    }
+    .instruction ol {
+      margin: 10px 0;
+      padding-left: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎯 Partial Replacement Demo</h1>
+  
+  <div class="card">
+    <div class="instruction">
+      <h2 style="margin-top: 0;">📝 Quick Setup</h2>
+      <ol>
+        <li>Click the Overclok extension icon</li>
+        <li>Add these keys:
+          <ul>
+            <li><code>name</code> = <code>Manas</code></li>
+            <li><code>email</code> = <code>manas@example.com</code></li>
+            <li><code>phone</code> = <code>+1-234-567-8900</code></li>
+            <li><code>city</code> = <code>New York</code></li>
+          </ul>
+        </li>
+        <li>Click Save for each one</li>
+        <li>Come back here and try the examples below!</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Example 1: Partial Replacement in Sentences</h2>
+    <div class="demo-section">
+      <p><strong>Try typing this:</strong></p>
+      <div class="example">
+        Hi, my name is [name] and I live in [city]
+      </div>
+      <div class="arrow">↓ becomes ↓</div>
+      <div class="example" style="background: #d4edda;">
+        Hi, my name is <span class="highlight">Manas</span> and I live in <span class="highlight">New York</span>
+      </div>
+      <input type="text" placeholder="Type: Hi, my name is [name] and I live in [city]" />
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Example 2: Multiple Patterns in One Input</h2>
+    <div class="demo-section">
+      <p><strong>Try typing this:</strong></p>
+      <div class="example">
+        Contact [name] at [email] or call #phone#
+      </div>
+      <div class="arrow">↓ becomes ↓</div>
+      <div class="example" style="background: #d4edda;">
+        Contact <span class="highlight">Manas</span> at <span class="highlight">manas@example.com</span> or call <span class="highlight">+1-234-567-8900</span>
+      </div>
+      <input type="text" placeholder="Type: Contact [name] at [email] or call #phone#" />
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Example 3: Mixing Different Pattern Styles</h2>
+    <div class="demo-section">
+      <p><strong>Try typing this (uses all 3 patterns):</strong></p>
+      <div class="example">
+        [name] from #city# can be reached at .email.
+      </div>
+      <div class="arrow">↓ becomes ↓</div>
+      <div class="example" style="background: #d4edda;">
+        <span class="highlight">Manas</span> from <span class="highlight">New York</span> can be reached at <span class="highlight">manas@example.com</span>
+      </div>
+      <input type="text" placeholder="Type: [name] from #city# can be reached at .email." />
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Example 4: Email Template</h2>
+    <div class="demo-section">
+      <p><strong>Try typing this multi-line text:</strong></p>
+      <div class="example">
+Dear Hiring Manager,<br><br>
+My name is [name] and I'm writing to apply for the position.<br>
+You can reach me at [email] or call me at #phone#.<br><br>
+Best regards,<br>
+[name]<br>
+[city]
+      </div>
+      <textarea rows="8" placeholder="Type the email template above..."></textarea>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Example 5: Form Filling</h2>
+    <div class="demo-section">
+      <p><strong>Try these in separate fields:</strong></p>
+      <input type="text" placeholder="Type: [name]" />
+      <input type="text" placeholder="Type: [email]" />
+      <input type="text" placeholder="Type: #phone#" />
+      <input type="text" placeholder="Type: I live in [city]" />
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Example 6: Before/After Text</h2>
+    <div class="demo-section">
+      <p><strong>Watch how surrounding text stays intact:</strong></p>
+      <div class="example">
+        Before [name] after
+      </div>
+      <div class="arrow">↓ becomes ↓</div>
+      <div class="example" style="background: #d4edda;">
+        Before <span class="highlight">Manas</span> after
+      </div>
+      <input type="text" placeholder="Type: Before [name] after" />
+      <input type="text" placeholder="Type: Start-#city#-End" />
+      <input type="text" placeholder="Type: .email.-is-my-address" />
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Example 7: Immediate Update Test</h2>
+    <div class="demo-section">
+      <p><strong>Test immediate effect after saving:</strong></p>
+      <ol>
+        <li>Type in the input below: <code>My test value is [test]</code></li>
+        <li>Notice nothing happens (no key named "test" yet)</li>
+        <li>Open popup, add key: <code>test</code> = <code>SUCCESS!</code></li>
+        <li>Click Save</li>
+        <li><strong>Look at the input below - it should update IMMEDIATELY!</strong></li>
+      </ol>
+      <input type="text" placeholder="Type: My test value is [test]" style="background: #fff9c4;" />
+      <p style="color: #666; font-size: 14px; margin-top: 10px;">
+        💡 This proves the extension updates in real-time without refresh!
+      </p>
+    </div>
+  </div>
+
+  <div class="card" style="background: #667eea; color: white;">
+    <h2 style="color: white;">🎉 How It Works</h2>
+    <ul style="line-height: 1.8;">
+      <li>✅ <strong>Partial Replacement</strong>: Only the pattern gets replaced, not the entire input</li>
+      <li>✅ <strong>Multiple Patterns</strong>: Use multiple patterns in one input</li>
+      <li>✅ <strong>Three Styles</strong>: <code>[key]</code>, <code>#key#</code>, <code>.key.</code> all work</li>
+      <li>✅ <strong>Real-Time</strong>: Replaces as you type the closing character</li>
+      <li>✅ <strong>Immediate Updates</strong>: Save a key and ALL open tabs update instantly</li>
+      <li>✅ <strong>Preserves Context</strong>: Text before and after patterns stays intact</li>
+    </ul>
+  </div>
+
+  <script>
+    // Highlight effect when input changes
+    document.querySelectorAll('input, textarea').forEach(el => {
+      el.addEventListener('input', (e) => {
+        if (e.target.value.includes('[') || e.target.value.includes('#') || e.target.value.includes('.')) {
+          e.target.style.background = '#fff9c4';
+        } else {
+          e.target.style.background = '#e8f5e9';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

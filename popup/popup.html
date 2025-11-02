@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Overclok</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">⚡</div>
+    <div>
+      <h1>Overclok</h1>
+      <p class="tagline">Swiss-knife utility</p>
+    </div>
+  </header>
+
+  <!-- Under Construction Notice -->
+  <div class="construction-notice">
+    <span class="construction-icon">🚧</span>
+    <div class="construction-text">
+      <strong>Under Construction</strong>
+      <p>Currently only Variables utility is built. More tools coming soon!</p>
+    </div>
+  </div>
+
+  <!-- Add New Key Form -->
+  <div class="form-section">
+    <input id="key" type="text" placeholder="Key (e.g. email)" autocomplete="off" />
+    <input id="value" type="text" placeholder="Value (e.g. test@example.com)" autocomplete="off" />
+    <button id="save" class="btn-primary">
+      <span class="btn-icon">➕</span>
+      <span>Add Key</span>
+    </button>
+  </div>
+
+  <!-- Action Buttons -->
+  <div class="actions">
+    <button id="exportBtn" class="btn-secondary" title="Export keys as JSON">
+      <span class="btn-icon">📤</span>
+      <span>Export</span>
+    </button>
+    <button id="importBtn" class="btn-secondary" title="Import keys from JSON">
+      <span class="btn-icon">📥</span>
+      <span>Import</span>
+    </button>
+    <button id="copyBtn" class="btn-secondary" title="Copy all keys as JSON">
+      <span class="btn-icon">📋</span>
+      <span>Copy</span>
+    </button>
+    <button id="clearBtn" class="btn-danger" title="Clear all keys">
+      <span class="btn-icon">🗑️</span>
+      <span>Clear</span>
+    </button>
+  </div>
+
+  <!-- Hidden file input for import -->
+  <input type="file" id="fileInput" accept=".json" style="display: none;" />
+
+  <!-- Keys List -->
+  <div class="keys-section">
+    <div class="section-header">
+      <h3>Saved Keys (<span id="keyCount">0</span>)</h3>
+      <button id="toggleList" class="btn-icon-small" title="Toggle list">▼</button>
+    </div>
+    <ul id="list" class="keys-list"></ul>
+    <div id="emptyState" class="empty-state">
+      <span class="empty-icon">📝</span>
+      <p>No keys yet</p>
+      <small>Add your first key above</small>
+    </div>
+  </div>
+
+  <!-- Status Message -->
+  <div id="statusMsg" class="status-msg"></div>
+
+  <!-- Usage Info (collapsible) -->
+  <div class="info-section">
+    <button id="toggleInfo" class="info-toggle">
+      <span>ℹ️ How to use</span>
+      <span class="toggle-arrow">▼</span>
+    </button>
+    <div id="infoContent" class="info-content" style="display: none;">
+      <div class="info-box">
+        <p><strong>Usage:</strong></p>
+        <ul>
+          <li><code>[key]</code> - Square brackets</li>
+          <li><code>#key#</code> - Hash symbols</li>
+          <li><code>.key.</code> - Dots</li>
+        </ul>
+        <p><strong>Escape:</strong></p>
+        <ul>
+          <li><code>[[key]]</code> → shows <code>[key]</code></li>
+          <li><code>##key##</code> → shows <code>#key#</code></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
